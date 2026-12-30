@@ -30,7 +30,7 @@ router.post("/api/payments", async (req, res) => {
       if (row.recovery_point === "finished") {
         return res.status(200).json(row.response_body);
       }
-      if (row.locked_at) {
+      if (row.locked_at) {// when we finish we set locked at to null , so if it is not null , it is still under work
         return res.status(409).json({
           error: "The request is already sent and is being processed",
         });

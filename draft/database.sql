@@ -30,6 +30,7 @@ CREATE TABLE payments (
     version                   INT          NOT NULL DEFAULT 1, -- Used for optimistic locking
     created_at                TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     updated_at                TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+    -- lock_token UUID
 );
 
 -- Core lookup indexes
